@@ -18,6 +18,27 @@ class Program
 {
     static void Main(string[] args)
     {
-        
+        string[] gameNames = { "Lethal company", "GTA IV", "Sea of thieves", "Baldur's gate" };
+        int[] gamePrices = { 15, 80, 40, 60 };
+        int[] stockAmounts = { 100, 1000, 150, 400 };
+        int PlayerMoney = 200;
+        for (int i = 0; i < gameNames.Length; i++)
+        {
+            Console.WriteLine(stockAmounts[i] + " Unit | " +  gameNames[i] + " " + gamePrices[i] + " $");
+        }
+        Console.WriteLine("Quel jeu voulez-vous acheter?");
+        string choix = Console.ReadLine();
+        Console.WriteLine("Et quelle quantité?");
+        int quantité = Convert.ToInt32(Console.ReadLine());
+        if (choix == "Lethal company")
+        {
+            if (quantité < 100)
+            {
+                if (PlayerMoney > quantité * gamePrices[0])
+                {
+                    Console.WriteLine("Vous avez acheté " + quantité + " Lethal company pour " + quantité * gamePrices[0]);
+                } else Console.WriteLine("Vous n'avez pas assez d'argent !");
+            } else Console.WriteLine("Il n'y a pas assez d'exemplaire !");
+        }
     }
 }
